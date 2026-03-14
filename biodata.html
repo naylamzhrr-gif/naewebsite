@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIODATA - MY WEBSITE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS Dasar - Tema Lilac & Quicksand */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', Poppins;
+            background-color: #f9f0ff;
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: #e0b0ff; position: fixed;
+            width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 600; color: #fff; text-decoration: none; }
+        .logo span { color: #ff85a2; }
+        
+        .nav-links { list-style: none; display: flex; align-items: center; }
+        .nav-links li { margin-left: 20px; position: relative; }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: #fff; 
+            transition: 0.3s; 
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Navigasi Aktif */
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #f0e0ff;
+            color: #8e44ad !important;
+        }
+
+        /* DROPDOWN STYLE */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 10px 0;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            color: #8e44ad !important;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.9rem;
+            text-align: left;
+            border-radius: 0;
+        }
+
+        .dropdown-menu a:hover, .dropdown-menu a.active {
+            background-color: #f0e0ff !important;
+            color: #ff85a2 !important;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Section Biodata */
+        .section { padding: 150px 10% 60px; text-align: center; }
+        .title { margin-bottom: 50px; color: #8e44ad; position: relative; display: inline-block; font-size: 2.2rem; font-weight: 600;}
+        .title::after { content: ''; width: 50%; height: 3px; background: #ff85a2; position: absolute; bottom: -5px; left: 25%; }
+
+        .bio-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 50px; 
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Container Foto & Kucing */
+        .bio-img-wrapper { position: relative; display: inline-block; }
+
+        #catEmoji {
+            position: absolute;
+            font-size: 110px; 
+            top: 0; left: 50%;
+            transform: translate(-50%, 0) scale(0);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1; /* Di belakang foto */
+            pointer-events: none;
+        }
+
+        .bio-img { position: relative; cursor: pointer; z-index: 2; user-select: none; }
+        
+        .bio-img img { 
+            width: 250px; height: 250px; 
+            border-radius: 50%; 
+            border: 8px solid #e0b0ff; 
+            object-fit: cover; 
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            transition: transform 0.2s;
+        }
+        
+        .bio-img img:active { transform: scale(0.95); }
+
+        /* Teks Biodata */
+        .bio-text table { text-align: left; font-size: 1.1rem; border-spacing: 10px; color: #555; }
+        .bio-text td { padding: 5px; }
+
+        /* Efek Jejak Kaki */
+        .click-paw {
+            position: fixed;
+            color: #ff85a2;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: pawBurst 0.8s ease-out forwards;
+        }
+
+        @keyframes pawBurst {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tw-x), var(--tw-y)) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        /* Footer Polije */
+        footer { 
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            padding: 15px; background: #4a4a4a; color: white; position: fixed; 
+            bottom: 0; width: 100%; z-index: 100; 
+        }
+        .footer-logo { height: 30px; width: auto; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">About<span> Me</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">More <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="biodata.html">Profile</a>
+                    <a href="hobby.html">Hobby</a>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="biodata" class="section">
+        <h2 class="title">My Profile</h2>
+        <div class="bio-container">
+            <div class="bio-img-wrapper">
+                <div id="catEmoji">🐱</div>
+                
+                <div class="bio-img" onclick="handlePhotoClick(event)">
+                    <img src="https://i.postimg.cc/8PZsc7W3/Whats-App-Image-2026-03-10-at-3-54-16-PM.jpg" alt="Profile Photo">
+                    <p style="margin-top: 15px; color: #ff85a2; font-weight: bold; font-size: 0.9rem;">Tap my photo! Something will appear, trust me.</p>
+                </div>
+            </div>
+
+            <div class="bio-text">
+                <table>
+                    <tr><td><strong>Nama</strong></td><td>: Siti Nayla Mu'azaroh H.</td></tr>
+                     <tr><td><strong>TTL</strong></td><td>: Pasuruan, 2 Juni 2006</td></tr>
+                     <tr><td><strong>NIM</strong></td><td>: G43252311</td></tr>
+                     <tr><td><strong>Jurusan</strong></td><td>: Kesehatan</td></tr>
+                     <tr><td><strong>Prodi</strong></td><td>: Promosi Kesehatan</td></tr>
+                    <tr><td><strong>Instansi</strong></td><td>: Politeknik Negeri Jember</td></tr>
+                    <tr><td><strong>Angkatan</strong></td><td>: 2025</td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://daftarulang.polije.ac.id/assets/images/brand-logos/desktop-logo.png" alt="Logo Polije" class="footer-logo">
+        <p>&copy; 2026 Created By Siti Nayla Mu'azaroh H.</p>
+    </footer>
+
+    <script>
+        // Script Menu Aktif Otomatis
+        const currentLocation = location.href;
+        const menuItem = document.querySelectorAll('.nav-links a, .dropdown-menu a');
+        for (let i = 0; i < menuItem.length; i++) {
+            if (menuItem[i].href === currentLocation) {
+                menuItem[i].className = "active";
+            }
+        }
+
+        // Logic Kucing (SUDAH DIJINAKKAN POSISINYA)
+        let isCatVisible = false;
+        function handlePhotoClick(e) {
+            const cat = document.getElementById('catEmoji');
+            
+            if (!isCatVisible) {
+                // -85% itu posisi pas ngintip di belakang kepala foto
+                cat.style.transform = 'translate(-50%, -85%) scale(1.5)';
+                cat.style.opacity = '1';
+                isCatVisible = true;
+            } else {
+                cat.style.transform = 'translate(-50%, 0) scale(0)';
+                cat.style.opacity = '0';
+                isCatVisible = false;
+            }
+
+            // Animasi Jejak Kaki (🐾)
+            for (let i = 0; i < 6; i++) {
+                const paw = document.createElement('div');
+                paw.classList.add('click-paw');
+                paw.innerHTML = '🐾';
+                paw.style.left = e.clientX + "px";
+                paw.style.top = e.clientY + "px";
+                const x = (Math.random() - 0.5) * 200;
+                const y = (Math.random() - 0.5) * 200;
+                paw.style.setProperty('--tw-x', x + "px");
+                paw.style.setProperty('--tw-y', y + "px");
+                document.body.appendChild(paw);
+                setTimeout(() => { paw.remove(); }, 800);
+            }
+        }
+    </script>
+
+</body>
+</html>

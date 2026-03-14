@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUGAS PEMROGAMAN - HOME</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS Dasar */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', Poppins;
+            background-color: #f9f0ff;
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: #e0b0ff; position: fixed;
+            width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 600; color: #fff; text-decoration: none; }
+        .logo span { color: #ff85a2; }
+        
+        .nav-links { list-style: none; display: flex; align-items: center; }
+        .nav-links li { margin-left: 20px; position: relative; }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: #fff; 
+            transition: 0.3s; 
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #f0e0ff;
+            color: #8e44ad !important;
+        }
+
+        /* DROPDOWN STYLE */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 10px 0;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            color: #8e44ad !important;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.9rem;
+            text-align: left;
+            border-radius: 0;
+        }
+
+        .dropdown-menu a:hover, .dropdown-menu a.active {
+            background-color: #f0e0ff !important;
+            color: #ff85a2 !important;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #e0b0ff 0%, #ffc0cb 100%);
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content { position: relative; z-index: 10; }
+
+        /* Efek Mengetik */
+        .typing-text {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+            border-right: 4px solid #ff85a2;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blink 0.7s infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Love Berenang */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 133, 162, 0.6);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .btn {
+            display: inline-block; margin-top: 20px; padding: 10px 25px;
+            background: #ff85a2; color: white; text-decoration: none;
+            border-radius: 25px; transition: 0.3s;
+        }
+
+        .btn:hover { background: #e0b0ff; transform: scale(1.05); }
+
+        /* KONTEN UTAMA */
+        .main-content {
+            padding: 100px 10%;
+            text-align: center;
+            background-color: white;
+        }
+
+        .main-content h2 {
+            color: #8e44ad;
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-content h2::after {
+            content: ''; width: 60%; height: 3px; background: #ff85a2;
+            position: absolute; bottom: -5px; left: 20%;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        /* CARD SEKARANG DIV (TIDAK NGELINK) */
+        .content-card {
+            padding: 35px 20px;
+            background: #fdf8ff;
+            border-radius: 25px;
+            border: 2px solid #f0e0ff;
+            transition: all 0.4s ease;
+            color: inherit;
+            display: block;
+            cursor: default; /* Kursor biasa karena bukan link */
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            background: #fff;
+            border-color: #ff85a2;
+            box-shadow: 0 15px 30px rgba(142, 68, 173, 0.1);
+        }
+
+        .content-card i {
+            font-size: 3rem;
+            color: #ff85a2;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        footer { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 12px;
+            padding: 25px; 
+            background: #4a4a4a; 
+            color: white; 
+            width: 100%; 
+        }
+
+        .footer-logo { height: 30px; width: auto; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">About<span> Me</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">More <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="biodata.html">Profile</a>
+                    <a href="hobby.html">Hobby</a>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="typing-text">HI! WELCOME TO MY WEBSITE</div>
+            <p>Let's get to know me better.</p>
+            <a href="#explore" class="btn">Explore More ↓</a>
+        </div>
+    </section>
+
+    <section id="explore" class="main-content">
+        <h2>Inside My Website</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <i class="fas fa-id-card"></i>
+                <h3>Profile</h3>
+            </div>
+            <div class="content-card">
+                <i class="fas fa-gem"></i>
+                <h3>Hobby</h3>
+            </div>
+            <div class="content-card">
+                <i class="fas fa-images"></i>
+                <h3>Documentation</h3>
+            </div>
+            <div class="content-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3>Contact</h3>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://daftarulang.polije.ac.id/assets/images/brand-logos/desktop-logo.png" alt="Logo Polije" class="footer-logo">
+        <p>&copy; 2026 Created By Siti Nayla Mu'azaroh H.</p>
+    </footer>
+
+    <script>
+        // Efek Love Berenang
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + "s";
+            document.querySelector('.hero').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+        setInterval(createHeart, 400);
+
+        // Script Otomatis Mengatur Menu Aktif (Warna Lilac)
+        const currentLocation = location.href;
+        const menuItem = document.querySelectorAll('.nav-links a, .dropdown-menu a');
+        for (let i = 0; i < menuItem.length; i++) {
+            if (menuItem[i].href === currentLocation) {
+                menuItem[i].className = "active";
+            }
+        }
+    </script>
+
+</body>
+</html>

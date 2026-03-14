@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobby - MY WEBSITE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS Dasar agar tetap Lilac & Cantik */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', Poppins;
+            background-color: #f9f0ff;
+            color: #4a4a4a;
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: #e0b0ff; position: fixed;
+            width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 600; color: #fff; text-decoration: none; }
+        .logo span { color: #ff85a2; }
+        
+        .nav-links { list-style: none; display: flex; align-items: center; }
+        .nav-links li { margin-left: 20px; position: relative; }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: #fff; 
+            transition: 0.3s; 
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Warna Lilac saat Aktif */
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #f0e0ff;
+            color: #8e44ad !important;
+        }
+
+        /* DROPDOWN STYLE */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 10px 0;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            color: #8e44ad !important;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.9rem;
+            text-align: left;
+            border-radius: 0;
+        }
+
+        .dropdown-menu a:hover, .dropdown-menu a.active {
+            background-color: #f0e0ff !important;
+            color: #ff85a2 !important;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Section Hobby */
+        .section { padding: 150px 10% 60px; text-align: center; }
+        .alt-bg { background-color: #fff5f7; min-height: 80vh; }
+        
+        .title { 
+            font-size: 2.2rem; 
+            margin-bottom: 40px; 
+            color: #8e44ad; 
+            position: relative; 
+            display: inline-block; 
+            font-weight: 600;
+        }
+        .title::after { content: ''; width: 50%; height: 3px; background: #ff85a2; position: absolute; bottom: -5px; left: 25%; }
+
+        /* Hobby Card */
+        .hobby-card {
+            background: white; padding: 40px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.08); max-width: 800px;
+            margin: 0 auto; border-left: 10px solid #e0b0ff;
+            text-align: justify;
+        }
+
+        .hobby-card h3 { 
+            color: #8e44ad; 
+            margin-bottom: 20px; 
+            text-align: center;
+            font-size: 1.4rem;
+            border-bottom: 2px dashed #f0e0ff;
+            padding-bottom: 10px;
+        }
+
+        .hobby-card p { font-size: 1.05rem; color: #555; line-height: 1.8; }
+
+        .btn-container { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 12px 45px;
+            background: #ff85a2;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e0b0ff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(224, 176, 255, 0.4);
+            color: white;
+        }
+
+        /* Footer */
+        footer { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 12px;
+            padding: 15px; 
+            background: #4a4a4a; 
+            color: white; 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            z-index: 100; 
+        }
+
+        .footer-logo { height: 30px; width: auto; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">About<span> Me</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">More <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="biodata.html">Profile</a>
+                    <a href="hobby.html">Hobby</a>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="hobby" class="section alt-bg">
+        <h1 class="title">MY HOBBY</h1>
+        
+        <div class="hobby-card">
+            <h3>MAKE A HANDCRAFT (BRACELETS & NECKLACES)</h3>
+            <p>Ketertarikan saya terhadap bidang ini bermula saat saya duduk di bangku kelas 11 SMK. Berawal dari pengamatan terhadap sebuah produk aksesori di platform belanja online, muncul keinginan kuat dalam diri saya untuk mencoba memproduksinya sendiri. Langkah awal saya mulai dengan menyediakan berbagai perlengkapan untuk merangkai gelang dan kalung. Awalnya, karya tersebut hanya saya gunakan untuk kepentingan pribadi. Namun, kualitas dan estetika dari gelang yang saya kenakan ternyata menarik minat teman-teman saya untuk memesan. Sejak saat itulah, aktivitas yang semula merupakan hobi untuk mengisi waktu luang dan mengasah kreativitas, kini berkembang menjadi kegiatan produktif yang menghasilkan.</p>
+            
+            <div class="btn-container">
+                <a href="hobby1.html" class="btn">NEXT <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://daftarulang.polije.ac.id/assets/images/brand-logos/desktop-logo.png" alt="Logo Polije" class="footer-logo">
+        <p>&copy; 2026 Created By Siti Nayla Mu'azaroh H.</p>
+    </footer>
+
+    <script>
+        // Script Otomatis Mengatur Menu Aktif (Lilac)
+        const currentLocation = location.href;
+        const menuItem = document.querySelectorAll('.nav-links a, .dropdown-menu a');
+        for (let i = 0; i < menuItem.length; i++) {
+            if (menuItem[i].href === currentLocation || menuItem[i].getAttribute('href') === 'hobby.html') {
+                menuItem[i].className = "active";
+            }
+        }
+    </script>
+
+</body>
+</html>
